@@ -1,0 +1,258 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CodeBattle - Coding Contest</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #080d20, #172554);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 500px;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 25px;
+        }
+
+        .header h1 {
+            font-size: 38px;
+            color: #38bdf8;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #cbd5e1;
+        }
+
+        .form-box {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 35px rgba(0,0,0,0.3);
+        }
+
+        h2 {
+            text-align: center;
+            color: #1e293b;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #64748b;
+            margin-bottom: 25px;
+            font-size: 14px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-top: 15px;
+            margin-bottom: 8px;
+            color: #1e293b;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            font-size: 15px;
+            outline: none;
+        }
+
+        input:focus, select:focus {
+            border-color: #2563eb;
+        }
+
+        small {
+            color: red;
+            display: block;
+            margin-top: 5px;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 25px;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            background: linear-gradient(90deg, #2563eb, #06b6d4);
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(37,99,235,0.3);
+        }
+
+        #successMessage {
+            text-align: center;
+            color: green;
+            font-weight: bold;
+            margin-top: 18px;
+        }
+
+        footer {
+            text-align: center;
+            color: #94a3b8;
+            margin-top: 25px;
+            font-size: 13px;
+        }
+
+        @media (max-width: 480px) {
+            .form-box {
+                padding: 22px;
+            }
+
+            .header h1 {
+                font-size: 30px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="header">
+            <h1>⚡ CodeBattle</h1>
+            <p>Think. Code. Compete. Conquer.</p>
+        </div>
+
+        <div class="form-box">
+
+            <h2>Join the Battle</h2>
+
+            <p class="subtitle">
+                Register for the ultimate coding challenge!
+            </p>
+
+            <form id="contestForm">
+
+                <label for="name">Full Name</label>
+                <input type="text" id="name"
+                    placeholder="Enter your name">
+                <small id="nameError"></small>
+
+                <label for="language">Programming Language</label>
+                <select id="language">
+                    <option value="">Select a language</option>
+                    <option value="Python">Python</option>
+                    <option value="Java">Java</option>
+                    <option value="C++">C++</option>
+                    <option value="JavaScript">JavaScript</option>
+                    <option value="C">C</option>
+                </select>
+                <small id="languageError"></small>
+
+                <label for="experience">Experience Level</label>
+                <select id="experience">
+                    <option value="">Select your experience</option>
+                    <option value="Beginner">Beginner</option>
+                    <option value="Intermediate">Intermediate</option>
+                    <option value="Advanced">Advanced</option>
+                </select>
+                <small id="experienceError"></small>
+
+                <button type="submit">
+                    Register Now 🚀
+                </button>
+
+            </form>
+
+            <div id="successMessage"></div>
+
+        </div>
+
+        <footer>
+            © 2026 CodeBattle | Built for Coders
+        </footer>
+
+    </div>
+
+    <script>
+
+        const form = document.getElementById("contestForm");
+
+        form.addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            const name = document.getElementById("name").value.trim();
+            const language = document.getElementById("language").value;
+            const experience = document.getElementById("experience").value;
+
+            const nameError = document.getElementById("nameError");
+            const languageError = document.getElementById("languageError");
+            const experienceError = document.getElementById("experienceError");
+            const successMessage = document.getElementById("successMessage");
+
+            nameError.textContent = "";
+            languageError.textContent = "";
+            experienceError.textContent = "";
+            successMessage.textContent = "";
+
+            let isValid = true;
+
+            // Name validation
+            if (name === "") {
+                nameError.textContent = "Please enter your name";
+                isValid = false;
+            }
+
+            // Language validation
+            if (language === "") {
+                languageError.textContent =
+                    "Please select a programming language";
+                isValid = false;
+            }
+
+            // Experience validation
+            if (experience === "") {
+                experienceError.textContent =
+                    "Please select your experience level";
+                isValid = false;
+            }
+
+            // Successful registration
+            if (isValid) {
+
+                successMessage.textContent =
+                    "🎉 Registration Successful! Welcome " + name + "!";
+
+                form.reset();
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>
